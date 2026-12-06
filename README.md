@@ -1,5 +1,23 @@
 # Single_Producer_Single_Consumer_Bounded_Queue
-Last Benchmark Results:
+
+A lock-free single-producer single-consumer ring buffer in C (`spsc/vector.c`).
+
+- Fixed capacity, set in `vector_create(capacity)`. `vector_push` fails with an overflow code when the buffer is full, `vector_pop` with an underflow code when it is empty.
+- No locks: the producer writes only the `end` index and the consumer only the `begin` index, with `atomic_thread_fence` acquire and release fences around the accesses.
+- Correct only with exactly one producer thread and one consumer thread. For several of each see [M_Producer_M_Consumer_Unbounded_Queue](https://github.com/elyorbek010/M_Producer_M_Consumer_Unbounded_Queue).
+
+## Build, test, benchmark
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+./build/spsc/test/SpscTest
+./build/spsc/benchmark/SpscBenchmark
+```
+
+CMake fetches GoogleTest and Google Benchmark.
+
+## Benchmark results (2023)
 
 
 <pre>
